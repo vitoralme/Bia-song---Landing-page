@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --brand-neon: #73FF00;
+    --brand-cyan: #01F9DC;
+    --brand-backing: #02B39E;
+    --brand-dark: #050505;
+    --brand-card: #121212;
+    --brand-surface: #1E1E1E;
+}
+
+body {
+    background-color: var(--brand-dark);
+    color: white;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--brand-neon) 0%, var(--brand-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

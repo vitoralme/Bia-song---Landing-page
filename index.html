@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do Zero aos Charts | Bia Song</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              neon: '#73FF00', // Verde Stream
+              cyan: '#01F9DC', // Verde Royalties
+              backing: '#02B39E', // Verde Backing
+              dark: '#050505',
+              card: '#121212',
+              surface: '#1E1E1E'
+            }
+          },
+          animation: {
+            marquee: 'marquee 25s linear infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 12s linear infinite',
+            'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+            'slide-up': 'slideUp 0.3s ease-out forwards',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-100%)' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(100%)' },
+              '100%': { transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #050505;
+      color: #ffffff;
+    }
+
+    /* Noise Texture */
+    .bg-noise {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #222;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #73FF00;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .text-gradient {
+      background: linear-gradient(90deg, #73FF00 0%, #01F9DC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Glow Utility */
+    .glow-spot {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(115, 255, 0, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      filter: blur(80px);
+    }
+
+    /* Safe area for iPhone home bar */
+    .safe-area-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 20px);
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+  <link rel="preload"
+    href="https://scripts.converteai.net/86ad8771-657c-4660-99be-fcff012c81a0/players/691b201dd7bb68d8e32e4a89/player.js"
+    as="script">
+  <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer/v1/smartplayer.min.js" as="script">
+  <link rel="preload"
+    href="https://images.converteai.net/86ad8771-657c-4660-99be-fcff012c81a0/players/691b201dd7bb68d8e32e4a89/thumbnail.jpg"
+    as="image">
+  <link rel="preload"
+    href="https://cdn.converteai.net/86ad8771-657c-4660-99be-fcff012c81a0/691b1daa111bbf801ae8cf87/main.m3u8"
+    as="fetch">
+  <link rel="dns-prefetch" href="https://cdn.converteai.net">
+  <link rel="dns-prefetch" href="https://scripts.converteai.net">
+  <link rel="dns-prefetch" href="https://images.converteai.net">
+  <link rel="dns-prefetch" href="https://api.vturb.com.br">
+</head>
+
+<body
+  class="bg-brand-dark text-white font-sans antialiased overflow-x-hidden selection:bg-brand-neon selection:text-black">
+  <div class="bg-noise"></div>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx" defer></script>
+
+  <!-- Custom Hotmart Checkout Modal -->
+  <div id="hotmart-modal-overlay"
+    class="fixed inset-0 z-[9999] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 font-sans">
+    <div
+      class="relative w-full max-w-md bg-[#121212] border border-[#73FF00]/20 rounded-2xl shadow-[0_0_50px_-12px_rgba(115,255,0,0.3)] overflow-hidden transform scale-95 transition-transform duration-300"
+      id="hotmart-modal-content">
+
+      <!-- Header -->
+      <div class="p-6 pb-2 text-center relative">
+        <button id="close-hotmart-modal"
+          class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <h3 class="text-2xl font-black text-white uppercase tracking-tight mb-1">
+          Quase lá!
+        </h3>
+        <p class="text-gray-400 text-sm">Preencha para liberar seu acesso.</p>
+      </div>
+
+      <!-- Form -->
+      <div class="p-6 pt-4">
+        <form id="hotmart-custom-form" class="space-y-4">
+
+          <div>
+            <label for="hm-name" class="block text-xs font-bold text-[#73FF00] uppercase tracking-wider mb-1">Nome
+              Completo</label>
+            <input type="text" id="hm-name" required
+              class="w-full bg-[#1E1E1E] border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-[#73FF00] transition-colors"
+              placeholder="Digite seu nome">
+          </div>
+
+          <div>
+            <label for="hm-phone"
+              class="block text-xs font-bold text-[#73FF00] uppercase tracking-wider mb-1">WhatsApp</label>
+            <input type="tel" id="hm-phone" required
+              class="w-full bg-[#1E1E1E] border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-[#73FF00] transition-colors"
+              placeholder="(00) 00000-0000">
+          </div>
+
+          <div>
+            <label for="hm-email"
+              class="block text-xs font-bold text-[#73FF00] uppercase tracking-wider mb-1">E-mail</label>
+            <input type="email" id="hm-email" required
+              class="w-full bg-[#1E1E1E] border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-[#73FF00] transition-colors"
+              placeholder="seumelhor@email.com">
+          </div>
+
+          <button type="submit"
+            class="w-full bg-gradient-to-r from-[#73FF00] to-[#01F9DC] text-black font-black uppercase tracking-widest py-4 rounded-full mt-2 hover:shadow-[0_0_20px_rgba(115,255,0,0.4)] hover:scale-[1.02] transition-all">
+            Ir para Pagamento ➔
+          </button>
+
+          <p class="text-center text-[10px] text-gray-500 mt-3 flex items-center justify-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Seus dados estão 100% seguros
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+      (function () {
+        const modalOverlay = document.getElementById('hotmart-modal-overlay');
+        const modalContent = document.getElementById('hotmart-modal-content');
+        const closeBtn = document.getElementById('close-hotmart-modal');
+        const form = document.getElementById('hotmart-custom-form');
+        const phoneInput = document.getElementById('hm-phone');
+
+        // Phone Mask Logic
+        if (phoneInput) {
+          phoneInput.addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+
+            if (value.length > 10) {
+              value = value.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+            } else if (value.length > 6) {
+              value = value.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+            } else if (value.length > 2) {
+              value = value.replace(/^(\d{2})(\d{0,5}).*/, '($1) $2');
+            } else if (value.length > 0) {
+              value = value.replace(/^(\d*)/, '($1');
+            }
+            e.target.value = value;
+          });
+        }
+
+        // Toggle Modal
+        function openModal() {
+          if (!modalOverlay) return;
+          modalOverlay.classList.remove('hidden');
+          setTimeout(() => {
+            modalOverlay.classList.remove('opacity-0');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+          }, 10);
+        }
+
+        function closeModal() {
+          if (!modalOverlay) return;
+          modalOverlay.classList.add('opacity-0');
+          modalContent.classList.remove('scale-100');
+          modalContent.classList.add('scale-95');
+          setTimeout(() => {
+            modalOverlay.classList.add('hidden');
+          }, 300);
+        }
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (modalOverlay) modalOverlay.addEventListener('click', (e) => {
+          if (e.target === modalOverlay) closeModal();
+        });
+
+        // Event Delegation for Button Click (Global)
+        document.addEventListener('click', function (e) {
+          if (modalContent && modalContent.contains(e.target)) return;
+
+          const target = e.target.closest('button');
+          // Trigger for ANY button that isn't the close or submit button
+          if (target && target.id !== 'close-hotmart-modal' && target.type !== 'submit') {
+            e.preventDefault();
+            e.stopPropagation();
+            openModal();
+          }
+        }, true);
+
+        // Form Submission
+        if (form) form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById('hm-name').value;
+          const phone = document.getElementById('hm-phone').value.replace(/\D/g, '');
+          const email = document.getElementById('hm-email').value;
+
+          // Updated Link
+          const baseUrl = "https://pay.hotmart.com/N102450321V?off=bvyhfodr&checkoutMode=10&split=12";
+
+          const redirectUrl = `${baseUrl}&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&tel=${encodeURIComponent(phone)}`;
+
+          window.location.href = redirectUrl;
+        });
+      })();
+  </script>
+</body>
+
+</html>
